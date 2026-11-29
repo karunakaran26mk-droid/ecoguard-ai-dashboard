@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#081321">
+    <meta name="description" content="EcoGuard AI sensor monitoring and emergency response recommendations dashboard.">
+    <title>EcoGuard AI — Integrated Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header class="top">
+        <div>
+          <h1>🛡️ EcoGuard AI</h1>
+          <div class="muted">ADVANCED INTEGRATED DETECTION &amp; RESPONSE DASHBOARD</div>
+        </div>
+        <div class="pill" role="status" aria-live="polite">
+          <span id="dot" class="dot" aria-hidden="true"></span>
+          <span id="conn">BLE disconnected</span>
+        </div>
+      </header>
+
+      <div class="actions">
+        <button id="connect" type="button">Connect ESP32 (BLE)</button>
+        <button class="secondary" id="disconnect" type="button" disabled>Disconnect</button>
+        <button class="secondary" id="sound" type="button" aria-pressed="false">🔔 Sound OFF</button>
+      </div>
+
+      <section class="hero clear" id="hero" aria-live="assertive">
+        <div class="heroicon" id="icon" aria-hidden="true">🟢</div>
+        <div>
+          <div class="tag" id="tag">SYSTEM READY</div>
+          <div class="htitle" id="title">NO ACTIVE EMERGENCY</div>
+          <div class="hmsg" id="msg">Connect your ESP32 to view live sensor readings.</div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="sensor-heading">
+        <h2 id="sensor-heading">Live sensor dashboard</h2>
+        <p class="desc">Live BLE data format: gas,flame,vibration,earthquake,buzzer.</p>
+        <div class="grid">
+          <div class="card">
+            <div class="label">Gas</div>
+            <div id="gas" class="value">—</div>
+            <div id="gasS" class="small">Awaiting data</div>
+          </div>
+          <div class="card">
+            <div class="label">Flame</div>
+            <div id="flame" class="value">—</div>
+            <div id="flameS" class="small">Awaiting data</div>
+          </div>
+          <div class="card">
+            <div class="label">Vibration</div>
+            <div id="vib" class="value">—</div>
+            <div class="meter" role="meter" aria-label="Relative vibration" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span id="meter"></span>
+            </div>
+            <div class="small">Relative value</div>
+          </div>
+          <div class="card">
+            <div class="label">Earthquake</div>
+            <div id="quake" class="value">—</div>
+            <div id="quakeS" class="small">Awaiting data</div>
+          </div>
+          <div class="card">
+            <div class="label">Buzzer</div>
+            <div id="buzz" class="value">—</div>
+            <div id="buzzS" class="small">Awaiting data</div>
+          </div>
+          <div class="card">
+            <div class="label">Source / Mode</div>
+            <div id="source" class="value source-value">—</div>
+            <div id="updated" class="small">No data yet</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="two">
+        <section class="panel" aria-labelledby="recommendations-heading">
+          <h2 id="recommendations-heading">Response recommendations</h2>
+          <p class="desc" id="recommend">Standby for signal.</p>
+          <div id="services" class="servicegrid">
+            <div class="service">
+              <h3>Standby</h3>
+              <div class="small">No active indication.</div>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="secondary" id="locate" type="button">Share location for nearby search</button>
+          </div>
+          <div class="small" id="locstatus" role="status" aria-live="polite">Location not requested.</div>
+        </section>
+
+        <section class="panel" aria-labelledby="diagnostics-heading">
+          <h2 id="diagnostics-heading">Diagnostics</h2>
+          <div class="event"><span>BLE</span><b id="dble">DISCONNECTED</b></div>
+          <div class="event"><span>Sensor feed</span><b id="dfeed">WAITING</b></div>
+          <div class="event"><span>Alert engine</span><b class="good">READY</b></div>
+          <div class="event"><span>Sound effects</span><b id="dsound">OFF</b></div>
+          <div class="event"><span>Mode</span><b id="dmode">WAITING</b></div>
+          <h2 class="history-heading">Recent alert history</h2>
+          <div id="history" class="small" aria-live="polite">No events yet.</div>
+        </section>
+      </div>
+
+      <section class="panel" aria-labelledby="payload-heading">
+        <h2 id="payload-heading">Last received payload</h2>
+        <div id="raw" class="log" role="status" aria-live="polite">Awaiting data…</div>
+      </section>
+
+      <aside class="notice">
+        <b>Safety limitation:</b> This prototype displays recommendations and map searches only. It does not automatically call, message or dispatch emergency services. Calls are user-initiated. A real system requires secure server-based delivery, validation, acknowledgements and authorised service integration.
+      </aside>
+      <p class="small footer-note">India: 112 integrated emergency response · 100 police · 101 fire · 102 ambulance. Verify local service availability.</p>
+    </main>
+  </body>
+</html>
