@@ -15,7 +15,6 @@
 }
 
 body {
-  min-width: 320px;
   margin: 0;
   color: var(--text);
   font: 15px/1.5 system-ui, sans-serif;
@@ -26,6 +25,7 @@ main {
   width: min(100%, 1232px);
   margin: 0 auto;
   padding: 24px 16px 50px;
+  overflow-wrap: anywhere;
 }
 
 h1 {
@@ -307,7 +307,11 @@ button:focus-visible,
 
 @media (max-width: 780px) {
   .two {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .two > .panel {
+    min-width: 0;
   }
 }
 
